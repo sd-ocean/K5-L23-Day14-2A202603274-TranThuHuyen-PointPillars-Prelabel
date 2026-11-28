@@ -1,0 +1,47 @@
+# Báo cáo Day 14 — Trần Thu Huyền — 2A202603274
+
+> Báo cáo cá nhân của học viên theo mã và tên ở tiêu đề.
+
+- Mã học viên dùng với `--student`: `2A202603274`
+- `seed_tag` trong `frames_A.txt`: `393590736f`
+
+## 1. Dự đoán trước sweep (bước 5b)
+
+Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
+
+- Tham số tôi dự đoán giảm công sửa nhiều nhất: tăng `score_thr` từ 0.1 lên khoảng 0.3–0.4.
+- Lý do: ảnh BEV của cả ba frame A cho thấy nhiều box dự đoán dư, nhất là `s05f29`. Trước sweep, đối chiếu nhãn A cho thấy 80 dự đoán so với 51 box tham chiếu; cần xóa 31, thêm 2 và sửa 8. Tôi kỳ vọng tăng ngưỡng sẽ lọc bớt box confidence thấp và giảm số box phải xóa. Rủi ro là bỏ sót vật xa hoặc ít điểm, làm tăng số box phải thêm.
+
+## 2. Tập A: sửa tay và tune
+
+| Cấu hình | Xóa | Thêm | Sửa | Chi phí |
+|---|---:|---:|---:|---:|
+| Gốc | 31 | 2 | 8 | 15.3 |
+| `best_config.json` | | | | |
+
+- Tham số đã đổi trong `best_config.json`: ...
+- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
+- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+
+## 3. Trước/sau (bước 8)
+
+![so sánh](../../d14_2A202603274/compare/<frame>.jpg)
+
+- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
+- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+
+## 4. Tập B
+
+Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d14_<ID>/best_config.json --gt d14_<ID>/ref_B.json`:
+
+| Xóa | Thêm | Sửa | Chi phí |
+|---:|---:|---:|---:|
+| | | | |
+
+- Loại box tốn công sửa nhất ở tập B: ...
+
+## 5. Giới hạn
+
+- Sweep chỉ dùng 3 frame tập A nên cấu hình có thể overfit; leave-one-out trên số frame ít chưa đại diện hết các tình huống trong dữ liệu VF.
+- Model được huấn luyện trên KITTI, không phải VF; khác biệt miền dữ liệu có thể gây bỏ sót hoặc đặt box sai. KITTI cũng không có lớp Truck/Bus gốc nên việc đổi lớp dựa trên luật kích thước có thể nhầm.
+- Chi phí `0.3 × xóa + 1.0 × thêm + 0.5 × sửa` là công thức quy ước của lab, không phải thời gian thao tác thực tế; đánh giá cũng chỉ xét vật trong phạm vi 50 m.
