@@ -32,13 +32,13 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 ## 4. Tập B
 
-Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d14_<ID>/best_config.json --gt d14_<ID>/ref_B.json`:
+Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603274/frames_B.txt --config d14_2A202603274/best_config.json --gt d14_2A202603274/ref_B.json`:
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 278 | 8 | 9 | 95.9 |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Box Car tốn công sửa nhiều nhất: 154 box xóa, 4 box thêm và 5 box sửa, tương đương 52.7 điểm chi phí; tiếp theo là Cyclist với 33.0 điểm. Các số liệu chỉ tính vật trong phạm vi 50 m.
 
 ## 5. Giới hạn
 
