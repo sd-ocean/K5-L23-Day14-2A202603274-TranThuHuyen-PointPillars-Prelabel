@@ -17,18 +17,18 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
 | Gốc | 31 | 2 | 8 | 15.3 |
-| `best_config.json` | | | | |
+| `best_config.json` | 29 | 3 | 7 | 15.2 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+- Tham số thay đổi: `min_points` từ 0 lên 10; `score_thr` giữ ở 0.1.
+- Leave-one-out: bỏ `s01f55`, cấu hình chọn (`score_thr=0.1`, `min_points=10`) có chi phí 4.7, bằng mức tốt nhất có thể 4.7; bỏ `s04f54`, cấu hình chọn (`0.1`, `0`) có chi phí 3.0 so với mức tốt nhất 2.7; bỏ `s05f29`, cấu hình chọn (`0.1`, `10`) có chi phí 7.8 so với mức tốt nhất 6.4.
+- Cấu hình tương đối ổn định ở `score_thr=0.1`, nhưng `min_points` thay đổi giữa 0 và 10 khi bỏ từng frame. Mức cải thiện tổng chỉ 0.1 điểm chi phí nên lợi ích nhỏ; kết quả tune trên 3 frame chưa đủ để khẳng định cấu hình tốt hơn trên dữ liệu VF nói chung.
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_2A202603274/compare/<frame>.jpg)
+![so sánh](../../d14_2A202603274/compare/s05f29.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm khoảng 1% công sửa trên tập A (15.3 xuống 15.2; giảm 0.1 điểm).
+- Dự đoán ở mục 1 sai: sweep không tăng `score_thr`; cấu hình tốt nhất giữ 0.1 và tăng `min_points` lên 10. Số box xóa giảm từ 31 xuống 29 và số sửa giảm từ 8 xuống 7, nhưng số thêm tăng từ 2 lên 3. Vì chi phí thêm cao hơn, tổng lợi ích chỉ còn 0.1 điểm.
 
 ## 4. Tập B
 
